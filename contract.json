@@ -1,0 +1,8 @@
+{
+    "name": "User Profile Contract",
+    "requiredFields": [
+        "id",
+        "username",
+        "isActive"
+    ]
+}

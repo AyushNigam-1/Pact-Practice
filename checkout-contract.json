@@ -1,0 +1,41 @@
+{
+    "consumer": {
+        "name": "CheckoutClient"
+    },
+    "provider": {
+        "name": "OrderService"
+    },
+    "interactions": [
+        {
+            "description": "a request to submit a checkout order",
+            "providerState": "inventory has sufficient stock for item 99",
+            "request": {
+                "method": "POST",
+                "path": "/api/v1/orders",
+                "headers": {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer token"
+                },
+                "body": {
+                    "itemId": 99,
+                    "quantity": 1
+                }
+            },
+            "response": {
+                "status": 201,
+                "headers": {
+                    "Content-Type": "application/json"
+                },
+                "body": {
+                    "orderId": "ORD-12345",
+                    "status": "PROCESSING"
+                }
+            }
+        }
+    ],
+    "metadata": {
+        "pactSpecification": {
+            "version": "3.0.0"
+        }
+    }
+}
